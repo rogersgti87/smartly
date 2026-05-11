@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot 3 - Editor de Resposta</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .screenshot {
+            width: 1280px;
+            height: 800px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .extension-popup {
+            width: 420px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            padding: 25px;
+        }
+        .header {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .editor-toolbar {
+            display: flex;
+            gap: 5px;
+            padding: 10px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+        }
+        .toolbar-btn {
+            padding: 6px 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .editor-content {
+            border: 2px solid #e0e0e0;
+            border-radius: 0 0 8px 8px;
+            padding: 15px;
+            min-height: 150px;
+            background: white;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .btn-variables {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .variables-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .variable-tag {
+            background: #e8f4f8;
+            color: #2980b9;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: monospace;
+            font-weight: 600;
+        }
+        .btn-save {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="screenshot">
+        <div class="extension-popup">
+            <div class="header">✏️ Nova Resposta</div>
+            
+            <div class="form-group">
+                <label>Título</label>
+                <input type="text" placeholder="Ex: Saudação Inicial" value="Agradecimento">
+            </div>
+            
+            <div class="form-group">
+                <label>Atalho</label>
+                <input type="text" placeholder="/atalho" value="/obrigado">
+            </div>
+            
+            <div class="form-group">
+                <label>Conteúdo</label>
+                <button class="btn-variables">+ Inserir Variável</button>
+                <div class="variables-list">
+                    <span class="variable-tag">{primeiro_nome}</span>
+                    <span class="variable-tag">{empresa}</span>
+                    <span class="variable-tag">{data}</span>
+                    <span class="variable-tag">{hora}</span>
+                </div>
+                <div class="editor-toolbar">
+                    <button class="toolbar-btn">B</button>
+                    <button class="toolbar-btn">I</button>
+                    <button class="toolbar-btn">U</button>
+                    <button class="toolbar-btn">🔗</button>
+                    <button class="toolbar-btn">• Lista</button>
+                </div>
+                <div class="editor-content">
+                    Olá <strong>{primeiro_nome}</strong>,<br><br>
+                    Muito obrigado pelo seu contato!<br><br>
+                    Retornarei em breve com mais informações.
+                </div>
+            </div>
+            
+            <button class="btn-save">💾 Salvar Resposta</button>
+        </div>
+    </div>
+</body>
+</html>

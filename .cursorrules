@@ -1,0 +1,18 @@
+# Regras do Projeto Smartly
+
+## Documentação
+- ❌ NÃO criar arquivos de documentação (.md) automaticamente
+- ✅ Criar documentação APENAS quando explicitamente solicitado
+- ✅ Focar em código funcional primeiro
+
+## Comunicação
+- ✅ Respostas CURTAS e DIRETAS
+- ✅ Resumos concisos do que foi feito
+- ✅ Usar bullets points e emojis para clareza
+- ❌ Evitar explicações longas não solicitadas
+
+## Prioridades
+1. Código funcional
+2. Correção de erros
+3. Testes práticos
+4. Documentação (somente se pedido)

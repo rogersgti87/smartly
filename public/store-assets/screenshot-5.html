@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot 5 - Painel Web</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .screenshot {
+            width: 1280px;
+            height: 800px;
+            background: #f5f7fa;
+        }
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-item {
+            color: #666;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .nav-item.active {
+            color: #667eea;
+        }
+        .content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .dashboard-header {
+            font-size: 32px;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .responses-section {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .response-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 100px;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .response-row:hover {
+            background: #e8f4f8;
+        }
+        .response-name {
+            font-weight: 700;
+            color: #333;
+        }
+        .response-shortcut {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .response-uses {
+            color: #666;
+            font-size: 14px;
+        }
+        .btn-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-small {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="screenshot">
+        <div class="navbar">
+            <div class="logo">📧 SmartlyText</div>
+            <div class="nav-menu">
+                <div class="nav-item active">Dashboard</div>
+                <div class="nav-item">Minhas Respostas</div>
+                <div class="nav-item">Minha Empresa</div>
+                <div class="nav-item">Perfil</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="dashboard-header">Dashboard</div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">RESPOSTAS CADASTRADAS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">348</div>
+                    <div class="stat-label">USOS ESTE MÊS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12h</div>
+                    <div class="stat-label">TEMPO ECONOMIZADO</div>
+                </div>
+            </div>
+            
+            <div class="responses-section">
+                <div class="section-title">
+                    <span>📝 Respostas Recentes</span>
+                    <div class="btn-new">+ Nova Resposta</div>
+                </div>
+                
+                <div class="response-row">
+                    <div class="response-name">Agradecimento Inicial</div>
+                    <div><span class="response-shortcut">/obrigado</span></div>
+                    <div class="response-uses">78 usos</div>
+                    <div class="btn-actions">
+                        <div class="btn-small btn-edit">Editar</div>
+                        <div class="btn-small btn-delete">×</div>
+                    </div>
+                </div>
+                
+                <div class="response-row">
+                    <div class="response-name">Confirmação de Reunião</div>
+                    <div><span class="response-shortcut">/reuniao</span></div>
+                    <div class="response-uses">45 usos</div>
+                    <div class="btn-actions">
+                        <div class="btn-small btn-edit">Editar</div>
+                        <div class="btn-small btn-delete">×</div>
+                    </div>
+                </div>
+                
+                <div class="response-row">
+                    <div class="response-name">Envio de Documentos</div>
+                    <div><span class="response-shortcut">/docs</span></div>
+                    <div class="response-uses">32 usos</div>
+                    <div class="btn-actions">
+                        <div class="btn-small btn-edit">Editar</div>
+                        <div class="btn-small btn-delete">×</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

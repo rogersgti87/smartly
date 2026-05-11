@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+    SMARTLYTEXT - INSTALAÇÃO DA EXTENSÃO CHROME/EDGE
+═══════════════════════════════════════════════════════════════
+
+📥 PASSO 1: EXTRAIR ARQUIVOS
+───────────────────────────────────────────────────────────────
+1. Extraia o arquivo extensao-smartly.zip em uma pasta
+2. Lembre-se do local onde salvou!
+
+🌐 PASSO 2: INSTALAR NO NAVEGADOR
+───────────────────────────────────────────────────────────────
+1. Abra Chrome ou Edge
+2. Digite na barra de endereços:
+   • Chrome: chrome://extensions
+   • Edge: edge://extensions
+3. Ative "Modo de desenvolvedor" (canto superior direito)
+4. Clique em "Carregar sem compactação"
+5. Selecione a pasta onde você extraiu os arquivos
+6. Pronto! Extensão instalada ✅
+
+🔑 PASSO 3: FAZER LOGIN
+───────────────────────────────────────────────────────────────
+1. Clique no ícone da extensão (barra de ferramentas)
+2. Faça login com seu email e senha
+3. Suas respostas serão sincronizadas automaticamente
+
+⌨️ COMO USAR
+───────────────────────────────────────────────────────────────
+• CTRL + ESPAÇO: Abre menu de respostas
+• /atalho + TAB: Insere resposta pelo atalho
+
+📝 EXEMPLOS
+───────────────────────────────────────────────────────────────
+1. Abra seu Gmail/Outlook
+2. Clique no campo de email
+3. Pressione Ctrl + Espaço
+4. Escolha a resposta desejada
+5. Pronto! Resposta inserida com formatação
+
+🔄 ATUALIZAÇÕES
+───────────────────────────────────────────────────────────────
+Esta extensão NÃO atualiza automaticamente.
+Para atualizar:
+1. Baixe a nova versão do site
+2. Remova a versão antiga (chrome://extensions)
+3. Instale a nova versão
+
+💬 SUPORTE
+───────────────────────────────────────────────────────────────
+Email: contato@integreai.com.br
+WhatsApp: (22) 98828-0129
+Instagram: @integreai
+
+═══════════════════════════════════════════════════════════════
+Desenvolvido por IntegreAI | https://integreai.com.br
+═══════════════════════════════════════════════════════════════

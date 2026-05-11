@@ -1,0 +1,12 @@
+{
+  "name": "store-assets-generator",
+  "version": "1.0.0",
+  "description": "Gerador de imagens para Chrome Web Store",
+  "main": "convert-to-images.js",
+  "scripts": {
+    "generate": "node convert-to-images.js"
+  },
+  "dependencies": {
+    "puppeteer": "^22.6.0"
+  }
+}

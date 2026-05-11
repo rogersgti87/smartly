@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot 4 - Uso no Gmail</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .screenshot {
+            width: 1280px;
+            height: 800px;
+            background: #f5f7fa;
+            position: relative;
+        }
+        .gmail-mockup {
+            width: 100%;
+            height: 100%;
+            background: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .gmail-header {
+            display: flex;
+            gap: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .gmail-field {
+            flex: 1;
+        }
+        .gmail-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .gmail-input {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+        .gmail-compose {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 400px;
+            position: relative;
+        }
+        .compose-toolbar {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        .toolbar-icon {
+            font-size: 20px;
+            opacity: 0.6;
+        }
+        .compose-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 120px;
+            left: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.25);
+            padding: 15px;
+            width: 300px;
+            border: 2px solid #667eea;
+        }
+        .dropdown-title {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .dropdown-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dropdown-item:hover {
+            background: #667eea;
+            color: white;
+        }
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+        .item-shortcut {
+            font-size: 11px;
+            opacity: 0.7;
+            font-family: monospace;
+        }
+        .hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="screenshot">
+        <div class="gmail-mockup">
+            <div class="gmail-header">
+                <div class="gmail-field">
+                    <div class="gmail-label">Para:</div>
+                    <div class="gmail-input">cliente@exemplo.com</div>
+                </div>
+                <div class="gmail-field">
+                    <div class="gmail-label">Assunto:</div>
+                    <div class="gmail-input">Re: Solicitação de Informações</div>
+                </div>
+            </div>
+            
+            <div class="gmail-compose">
+                <div class="compose-toolbar">
+                    <span class="toolbar-icon">B</span>
+                    <span class="toolbar-icon">I</span>
+                    <span class="toolbar-icon">U</span>
+                    <span class="toolbar-icon">🔗</span>
+                    <span class="toolbar-icon">📎</span>
+                </div>
+                
+                <div class="compose-content">
+                    <div style="color: #999; font-size: 14px;">Digite Ctrl+Espaço para inserir uma resposta...</div>
+                </div>
+                
+                <div class="dropdown-menu">
+                    <div class="dropdown-title">⚡ RESPOSTAS RÁPIDAS</div>
+                    <div class="dropdown-item" style="background: #667eea; color: white;">
+                        <div class="item-title">Agradecimento</div>
+                        <div class="item-shortcut">/obrigado</div>
+                    </div>
+                    <div class="dropdown-item">
+                        <div class="item-title">Confirmação de Reunião</div>
+                        <div class="item-shortcut">/reuniao</div>
+                    </div>
+                    <div class="dropdown-item">
+                        <div class="item-title">Envio de Documentos</div>
+                        <div class="item-shortcut">/docs</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hint">⌨️ Pressione Ctrl+Espaço para abrir menu de respostas</div>
+        </div>
+    </div>
+</body>
+</html>

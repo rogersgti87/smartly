@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SmartlyText Icon 128x128</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+        .icon-container {
+            width: 128px;
+            height: 128px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .icon-text {
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            letter-spacing: -2px;
+        }
+        .icon-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            margin-top: -5px;
+            letter-spacing: 1px;
+        }
+        .chat-bubble {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="icon-container">
+        <div class="icon-text">ST</div>
+        <div class="icon-subtitle">SMARTLY</div>
+        <div class="chat-bubble">⚡</div>
+    </div>
+    
+    <script>
+        // Para capturar como PNG:
+        // 1. Abra este arquivo no navegador
+        // 2. Pressione F12 (DevTools)
+        // 3. Ctrl+Shift+P -> "Capture node screenshot"
+        // 4. Clique no elemento .icon-container
+        // 
+        // OU use este código no console:
+        console.log('Para capturar: Use ferramenta de screenshot ou html2canvas');
+    </script>
+</body>
+</html>

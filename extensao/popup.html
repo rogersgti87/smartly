@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartly</title>
+    
+    <!-- Quill Editor CSS -->
+    <link href="quill.snow.css" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            width: 450px;
+            max-height: 600px;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-y: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .status {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .status.conectado {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.desconectado {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 13px;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background: #c82333;
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+            margin: 0 5px 0 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-variables {
+            background: #3498db;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-variables:hover {
+            background: #2980b9;
+        }
+
+        .variables-dropdown {
+            display: none;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            padding: 12px;
+            margin-bottom: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .variables-dropdown.active {
+            display: block;
+        }
+
+        .variables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .variable-btn {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .variable-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .variable-btn code {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 2px;
+            font-size: 10px;
+        }
+
+        .variable-btn small {
+            color: #666;
+            font-size: 9px;
+        }
+
+        .variable-btn:hover small {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .user-info strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .user-info small {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .alert {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .resposta-item {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .resposta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .resposta-titulo {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .resposta-atalho {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .resposta-conteudo {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .resposta-badges {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge-html {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-ativo {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-inativo {
+            background: #6c757d;
+            color: white;
+        }
+
+        .resposta-acoes {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lista-respostas {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        /* Quill Editor Styles */
+        #editorQuill {
+            background: white;
+            min-height: 200px;
+        }
+
+        .ql-toolbar {
+            border: 1px solid #ddd !important;
+            border-top-left-radius: 6px !important;
+            border-top-right-radius: 6px !important;
+            background: #f8f9fa !important;
+        }
+
+        .ql-container {
+            border: 1px solid #ddd !important;
+            border-top: none !important;
+            border-bottom-left-radius: 6px !important;
+            border-bottom-right-radius: 6px !important;
+            font-family: inherit !important;
+        }
+
+        .ql-editor {
+            min-height: 200px !important;
+            max-height: 300px !important;
+            overflow-y: auto !important;
+            font-size: 14px !important;
+        }
+
+        .ql-editor.ql-blank::before {
+            color: #999 !important;
+            font-style: normal !important;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons .btn {
+            flex: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>🚀 Smartly</h2>
+        <p>Respostas Rápidas para Webmail</p>
+    </div>
+
+    <div class="content">
+        <div id="status" class="status desconectado">
+            Desconectado
+        </div>
+
+        <div id="alertas"></div>
+
+        <!-- Área de Login -->
+        <div id="areaLogin">
+            <div class="form-group">
+                <label>E-mail:</label>
+                <input type="email" id="inputEmail" placeholder="seu@email.com" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Senha:</label>
+                <input type="password" id="inputSenha" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" id="btnLogin">Entrar</button>
+        </div>
+
+        <!-- Área Conectado - Menu Principal -->
+        <div id="areaConectado" class="hidden">
+            <div class="user-info" id="userInfo"></div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="btnGerenciar">📝 Gerenciar</button>
+                <button class="btn btn-secondary" id="btnSincronizar">🔄 Sincronizar</button>
+            </div>
+            
+            <button class="btn btn-danger" id="btnSair">Sair</button>
+        </div>
+
+        <!-- Área Gerenciar Respostas -->
+        <div id="areaGerenciar" class="hidden">
+            <button class="btn btn-secondary btn-sm" id="btnVoltar" style="width: auto;">← Voltar</button>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0;">
+                <h3 style="margin: 0;">Minhas Respostas</h3>
+                <button class="btn btn-success btn-sm" id="btnNova">+ Nova</button>
+            </div>
+
+            <div class="lista-respostas" id="listaRespostas">
+                <div class="empty-state">
+                    <div>📭</div>
+                    <div>Nenhuma resposta cadastrada</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área Formulário de Resposta -->
+        <div id="areaFormulario" class="hidden">
+            <button class="btn btn-secondary btn-sm" id="btnVoltarForm" style="width: auto;">← Voltar</button>
+            
+            <h3 style="margin: 15px 0;" id="tituloFormulario">Nova Resposta</h3>
+
+            <form id="formResposta">
+                <input type="hidden" id="respostaId">
+                
+                <div class="form-group">
+                    <label>Título:</label>
+                    <input type="text" id="inputTitulo" placeholder="Ex: Agradecimento inicial" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Atalho:</label>
+                    <input type="text" id="inputAtalho" placeholder="Ex: /obrigado" required>
+                    <small style="color: #666; font-size: 11px;">Use / no início para atalhos rápidos</small>
+                </div>
+
+                <!-- Editor Visual (Quill) -->
+                <div class="form-group">
+                    <label>Conteúdo:</label>
+                    
+                    <button type="button" class="btn-variables" id="btnVariables">
+                        + Inserir Variável
+                    </button>
+                    
+                    <div class="variables-dropdown" id="variablesDropdown">
+                        <strong style="display: block; margin-bottom: 8px; font-size: 11px;">Variáveis Disponíveis:</strong>
+                        <div class="variables-grid">
+                            <button type="button" class="variable-btn" data-variable="{primeiro_nome}">
+                                <code>{primeiro_nome}</code>
+                                <small>Primeiro nome</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{nome_completo}">
+                                <code>{nome_completo}</code>
+                                <small>Nome completo</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{email}">
+                                <code>{email}</code>
+                                <small>E-mail</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{empresa}">
+                                <code>{empresa}</code>
+                                <small>Empresa</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{data}">
+                                <code>{data}</code>
+                                <small>Data atual</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{hora}">
+                                <code>{hora}</code>
+                                <small>Hora atual</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{dia_semana}">
+                                <code>{dia_semana}</code>
+                                <small>Dia da semana</small>
+                            </button>
+                            <button type="button" class="variable-btn" data-variable="{telefone}">
+                                <code>{telefone}</code>
+                                <small>Telefone</small>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="editorQuill"></div>
+                    <small style="color: #666; font-size: 11px;">
+                        Use a barra de ferramentas acima para formatar o texto
+                    </small>
+                </div>
+
+                <input type="hidden" id="inputConteudo">
+                <input type="hidden" id="inputHtml">
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="inputAtivo" checked>
+                    <label for="inputAtivo">Ativa</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="btnSalvar">Salvar</button>
+                <button type="button" class="btn btn-secondary" id="btnCancelar">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quill Editor JS -->
+    <script src="quill.js"></script>
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

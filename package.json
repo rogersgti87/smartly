@@ -1,0 +1,16 @@
+{
+    "name": "smartly",
+    "version": "1.0.0",
+    "description": "Sistema de Respostas Rápidas para Webmail",
+    "main": "index.js",
+    "scripts": {
+        "dev": "echo 'Use a extensão Chrome em extensao/'"
+    },
+    "keywords": [
+        "respostas-rapidas",
+        "webmail",
+        "chrome-extension"
+    ],
+    "author": "",
+    "license": "MIT"
+}
