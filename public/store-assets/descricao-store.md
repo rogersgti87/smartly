@@ -116,9 +116,9 @@ respostas rápidas, email, gmail, produtividade, templates, atalhos, automação
 
 ## Política de Privacidade
 
-**URL**: https://smartly.integreai.com.br/politica-privacidade
+**URL**: https://smartly.integreai.com.br/politica-de-privacidade
 
-*Nota: Você precisará criar esta página antes de publicar*
+✅ **Página criada e disponível!**
 
 ---
 

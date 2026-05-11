@@ -25,6 +25,11 @@ Route::get('/', function () {
     return redirect()->route('painel.dashboard');
 });
 
+// Política de Privacidade
+Route::get('/politica-de-privacidade', function () {
+    return view('politica-privacidade');
+})->name('politica.privacidade');
+
 // Rotas públicas de admin login
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminLoginController::class, 'showLoginForm'])->name('login');

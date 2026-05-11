@@ -740,6 +740,7 @@
                 <a href="#como-funciona">Como Funciona</a>
                 <a href="#download">Download</a>
                 <a href="{{ route('painel.login') }}">Acessar Painel</a>
+                <a href="{{ route('politica.privacidade') }}">Política de Privacidade</a>
             </div>
             
             <div class="footer-section">
